@@ -17,8 +17,8 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://final.c3mrqflxzcg0.ap-northeast-2.rds.amazonaws.com:3306/sagobye?serverTimezone=Asia/Seoul
-    username: admin
-    password: rdsmysql
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   servlet:
     multipart:
       max-file-size:
