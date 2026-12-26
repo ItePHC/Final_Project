@@ -70,7 +70,7 @@
 						<div class="col-3 addr_option" data-j-addr="대구">대구광역시</div>
 						<div class="col-3 addr_option" data-j-addr="대전">대전광역시</div>
 						<div class="col-3 addr_option" data-j-addr="광주">광주광역시</div>
-						<div class="col-3 addr_option" data-j-addr="인천">인천광역시</div>
+						<div class="col-3 addr_option" data-j-addr="부산">부산광역시</div>
 						<div class="col-3 addr_option" data-j-addr="울산">울산광역시</div>
 						<div class="col-3 addr_option" data-j-addr="강원">강원도</div>
 						<div class="col-3 addr_option" data-j-addr="충남">충청남도</div>
@@ -80,10 +80,14 @@
 						<div class="col-3 addr_option" data-j-addr="전남">전라남도</div>
 						<div class="col-3 addr_option" data-j-addr="전북">전라북도</div>
 						<div class="col-3 addr_option" data-j-addr="제주">제주도</div>
+						<div class="col-3 addr_option" data-j-addr="세종">세종특별자치시</div>
 					</div>
 					<ul class="addr-type">
                        	
 					</ul>
+					<div align="center">
+						<button type="button" id="addrMore" class="btn btn-outline-dark" style="display: none;">더보기</button>
+					</div>
 				</div>
 			</section>	 
 			
@@ -282,99 +286,110 @@ observerList.observe(targetList);
 </script>
 <script type="text/javascript">
 $(document).ready(function() {
-    // 이벤트 핸들러 추가
-    $('.addr_option').on('click', function() {
-    	console.log('Click event triggered');
-        // 클릭된 지역 값을 가져와서 selectedAddr에 할당
-        let selectedAddr = $(this).data('j-addr');
+    const addrPerpage = 8;   // 한 번에 가져올 상품 수
+    let selectedAddr = "";   // 선택한 지역
+    let addrPage = 0;        // 지역별 목록의 현재 페이지
 
-        // 서버에 선택된 지역 값을 업데이트하기 위해 POST 요청
+    // 상품 제목이나 설명에 태그가 들어 있어도 글자 그대로 출력
+    function escapeHtml(text) {
+        return $("<div>").text(text == null ? "" : text).html();
+    }
+
+    // 숫자를 통화 형식(3자리마다 쉼표)으로 형식화하는 함수
+    function formatCurrency(price) {
+        return new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' }).format(price);
+    }
+
+    function formatDate(dateString) {
+        const options = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
+        return new Date(dateString).toLocaleDateString('ko-KR', options);
+    }
+
+    // 상품 한 개를 화면에 그리는 함수
+    function makeItem(dto) {
+        let image = (dto.j_imageurl || "").split(",")[0]; // 첫 번째 이미지
+        if (image == "" || image == "no") {
+            image = "noimage.png";
+        }
+
+        let item = "<a href='/sangpum/detail?num=" + dto.j_sangid + "' class='list-data'>";
+        item += "<li class='form-control'>";
+        item += "<article>";
+        item += "<div class='item-list-div'>";
+        item += "<div class='item-list-img-area'>";
+        item += "<img class='item-list-img' src='../img/" + encodeURIComponent(image).replace(/'/g, "%27") + "' alt='...'/>";
+        item += "</div>";
+        item += "<div class='item-list-content'>";
+        item += "<h1 class='fw-bolder item-list-title'>" + escapeHtml(dto.j_title) + "</h1>";
+        item += "<div class='info_between'>";
+        item += "<div><h6 class='item-list-price'>" + formatCurrency(dto.j_price) + "</h6></div>";
+        item += "<div>" + formatDate(dto.j_postdate) + "</div>";
+        item += "</div>";
+        item += "<div class='explanation-area'><b class='explanation'>" + escapeHtml(dto.j_explanation) + "</b></div><br><br><br><br>";
+        item += "<div class='info_between'>";
+        item += "<div class='region-name'>" + escapeHtml(dto.j_addr) + "</div>";
+        item += "<div> 관심 : " + dto.j_interest + " , 조회 : " + dto.j_readcount + "</div>";
+        item += "</div>";
+        item += "</div>";
+        item += "</div>";
+        item += "</article>";
+        item += "</li>";
+        item += "</a>";
+        return item;
+    }
+
+    // 선택한 지역의 상품을 8개씩 불러오는 함수
+    function loadAddrList() {
+        const requestAddr = selectedAddr;
+        $('#addrMore').prop('disabled', true);
+
         $.ajax({
             url: '/ajaxaddr',
             type: 'GET',
             data: {
-                option: "option",
-                search: "search",
-                startnum: 0, // 페이지 초기화
-                perpage: 8,
-                j_addr: selectedAddr // 선택된 지역 값 전달
+                startnum: addrPage * addrPerpage,
+                perpage: addrPerpage,
+                j_addr: requestAddr
             },
             success: function(data) {
-                console.log(data);
-                console.log(selectedAddr);
-                var addrContent = "";
-
-                function formatCurrency(price) {
-                    // 숫자를 통화 형식(3자리마다 쉼표)으로 형식화하는 함수
-                    return new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' }).format(price);
-                }
-				
-                function formatDate(dateString) {
-                    const options = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
-                    const formattedDate = new Date(dateString).toLocaleDateString('ko-KR', options);
-                    return formattedDate;
+                // 응답을 기다리는 동안 다른 지역을 눌렀으면 무시
+                if (requestAddr != selectedAddr) {
+                    return;
                 }
 
-                
-                // 처리 받은 데이터를 화면에 업데이트하는 함수 호출
-                $.each(data, function name(i, dto) {
-                    var images = dto.j_imageurl.split(",");
-                    var firstImageUrl = images.length > 0 ? images[0] : "noimage.png"; // 첫 번째 이미지 URL
+                if (addrPage == 0 && data.length == 0) {
+                    alert("등록된 게시글이 없습니다");
+                }
 
-                   
-                    addrContent += "<a href='/sangpum/detail?num=" + dto.j_sangid + "' class='list-data'>";
-                    addrContent += "<li class='form-control'>";
-                    addrContent += "<article>";
-                    addrContent += "<div class='item-list-div'>";
-
-                    addrContent += "<div class='item-list-img-area'>";
-                    addrContent += "<img class='item-list-img' src='../img/" + firstImageUrl + "' alt='...'/>";
-                    addrContent += "</div>";
-
-                    addrContent += "<div class='item-list-content'>";
-                    addrContent += "<h1 class='fw-bolder item-list-title'>" + dto.j_title + "</h1>";
-
-                    addrContent += "<div class='info_between'>";
-                    addrContent += "<div><h6 class='item-list-price'>" + formatCurrency(dto.j_price) + "</h6></div>";
-                    addrContent += "<div>" + formatDate(dto.j_postdate) + "</div>";
-                    addrContent += "</div>";
-
-                    addrContent += "<div class='explanation-area'><b class='explanation'>" + dto.j_explanation + "</b></div><br><br><br><br>";
-
-                    addrContent += "<div class='info_between'>";
-                    addrContent += "<div class='region-name'>" + dto.j_addr + "</div>";
-                    addrContent += "<div> 관심 : " + dto.j_interest + " , 조회 : " + dto.j_readcount + "</div>";
-                    addrContent += "</div>";
-
-                    addrContent += "</div>";
-
-                    addrContent += "</div>";
-
-                    addrContent += "</article>";
-                    addrContent += "</li>";
-                    addrContent += "</a>";
+                $.each(data, function(i, dto) {
+                    $('.addr-type').append(makeItem(dto));
                 });
-                // 리스트의 기존 내용 제거
-                document.getElementById("pageList").style.display = "none";
-                $('.addr-type').empty();
-                
-                if(data.length > 0){
-	              	// 업데이트된 내용 추가
-	                $('.addr-type').append(addrContent);
-                }
-                if(data.length==0){
-                	alert("등록된 게시글이 없습니다");
-                	$('.addr-type').empty();
-                	document.getElementById("pageList").style.display = "none";
-                }
-        		// 페이지 숫자를 초기화
-        	    currentPage = 0;
+
+                // 8개보다 적게 오면 마지막 페이지
+                $('#addrMore').toggle(data.length == addrPerpage);
+                addrPage++;
             },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
+            },
+            complete: function() {
+                if (requestAddr == selectedAddr) {
+                    $('#addrMore').prop('disabled', false);
+                }
             }
         });
+    }
+
+    // 지역을 누르면 처음부터 다시 조회
+    $('.addr_option').on('click', function() {
+        selectedAddr = $(this).data('j-addr');
+        addrPage = 0;
+        $('.addr-type').empty();
+        $('#addrMore').hide();
+        loadAddrList();
     });
+
+    $('#addrMore').on('click', loadAddrList);
 });
 </script>
 </html>
