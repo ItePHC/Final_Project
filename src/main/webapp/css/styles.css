@@ -294,6 +294,307 @@ list-type > a > h2{
 }
 
 
+/* 상품 목록 화면 */
+.sangpum-list{
+	color: #191f28;
+	font-family: Pretendard, sans-serif;
+	letter-spacing: -0.01em;
+	word-break: keep-all;
+}
+.sangpum-list .list-title{
+	margin: 0 0 20px;
+	font-size: 30px;
+	font-weight: 700;
+}
+.sangpum-list .list-title span{
+	margin-left: 4px;
+	color: #8b95a1;
+	font-weight: 500;
+}
+.sangpum-list .sort{
+	align-items: center;
+	margin-bottom: 28px;
+}
+.sangpum-list .sort_insert{
+	order: 2;
+}
+.sangpum-list .sort_insert a{
+	text-decoration: none;
+}
+.sangpum-list .write{
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 44px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 12px;
+	background: #191f28;
+	color: #fff;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+}
+.sangpum-list .write:hover{
+	background: #333d4b;
+}
+.sangpum-list .write img{
+	filter: invert(1);
+}
+
+/* 보기 방식 */
+.sangpum-list .sort_listType{
+	display: flex;
+	padding: 4px;
+	border-radius: 12px;
+	background: #f2f4f6;
+}
+.sangpum-list .sort_listType > span{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 36px;
+	border-radius: 9px;
+	opacity: 0.4;
+	cursor: pointer;
+	transition: opacity 0.15s;
+}
+.sangpum-list .sort_listType > span:hover{
+	opacity: 0.8;
+}
+.sangpum-list .sort_listType > span.on{
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	opacity: 1;
+}
+.sangpum-list .sort_listType svg{
+	width: 20px;
+	height: 20px;
+}
+.sangpum-list .sort_addr svg{
+	width: 24px;
+	height: 24px;
+}
+
+/* 상품 글자 */
+.sangpum-list .item-title{
+	margin: 0;
+	font-size: 17px;
+	font-weight: 500;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+.sangpum-list .item-price{
+	margin: 2px 0 0;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+/* 카드형 */
+.sangpum-list .item-card{
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+.sangpum-list .item-card-img{
+	margin-bottom: 14px;
+	border-radius: 16px;
+	background: #f2f4f6;
+	overflow: hidden;
+}
+.sangpum-list .item-card-img img{
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	transition: transform 0.25s;
+}
+.sangpum-list .item-card:hover img{
+	transform: scale(1.04);
+}
+.sangpum-list .item-card .item-title,
+.sangpum-list .item-addr{
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.sangpum-list .item-addr{
+	margin: 4px 0 0;
+	color: #6b7684;
+	font-size: 14px;
+}
+
+/* 리스트형, 지역별 */
+.sangpum-list .list-type,
+.sangpum-list .addr-type{
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.sangpum-list .item{
+	display: flex;
+	gap: 20px;
+	margin: 0 -14px;
+	padding: 14px;
+	border-radius: 16px;
+	color: inherit;
+	text-decoration: none;
+	transition: background-color 0.15s;
+}
+.sangpum-list .item:hover{
+	background: #f7f8fa;
+	color: inherit;
+}
+.sangpum-list .item-img{
+	flex: none;
+	width: 128px;
+	height: 128px;
+	border-radius: 14px;
+	object-fit: cover;
+	background: #f2f4f6;
+}
+.sangpum-list .item-content{
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	padding: 4px 0;
+}
+.sangpum-list .item-text{
+	margin: 8px 0;
+	color: #4e5968;
+	font-size: 15px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.sangpum-list .item-info{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 12px;
+	margin-top: auto;
+	color: #6b7684;
+	font-size: 14px;
+}
+.sangpum-list #loadingList img{
+	height: 60px;
+}
+
+/* 지역 버튼 */
+.sangpum-list .addr_options{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+.sangpum-list .addr_option{
+	padding: 8px 14px;
+	border: 0;
+	border-radius: 10px;
+	background: #f2f4f6;
+	color: #4e5968;
+	font-size: 15px;
+	font-weight: 500;
+}
+.sangpum-list .addr_option:hover{
+	background: #e5e8eb;
+}
+.sangpum-list .addr_option.on{
+	background: #191f28;
+	color: #fff;
+}
+.sangpum-list #addrMore{
+	width: 100%;
+	height: 48px;
+	margin-top: 16px;
+	border: 0;
+	border-radius: 12px;
+	background: #f2f4f6;
+	color: #333d4b;
+	font-weight: 600;
+}
+.sangpum-list #addrMore:hover{
+	background: #e5e8eb;
+}
+
+/* 페이지 번호, 카카오톡 버튼 */
+.sangpum-list .UI_option{
+	display: block;
+	float: none;
+	position: relative;
+	min-height: 48px;
+	margin: 20px 0 40px;
+	padding: 0;
+	max-width: none;
+}
+.sangpum-list .pagination{
+	gap: 4px;
+	margin: 0;
+	padding-top: 4px;
+}
+.sangpum-list .page-link{
+	min-width: 40px;
+	height: 40px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: #6b7684;
+	font-weight: 600;
+	line-height: 40px;
+	text-align: center;
+}
+.sangpum-list .page-link:hover{
+	background: #f2f4f6;
+}
+.sangpum-list .active > .page-link{
+	background: #191f28;
+	color: #fff;
+}
+.sangpum-list .kakao_inquiry{
+	position: absolute;
+	top: 0;
+	right: 0;
+	float: none;
+	gap: 8px;
+	width: auto;
+	margin: 0;
+}
+
+@media (max-width: 768px) {
+	.sangpum-list .kakao_inquiry{
+		position: static;
+		justify-content: flex-end;
+		margin-top: 16px;
+	}
+}
+
+@media (max-width: 576px) {
+	.sangpum-list .list-title{
+		font-size: 26px;
+	}
+	.sangpum-list .item{
+		gap: 14px;
+	}
+	.sangpum-list .item-img{
+		width: 104px;
+		height: 104px;
+		border-radius: 12px;
+	}
+	.sangpum-list .item-title,
+	.sangpum-list .item-price{
+		font-size: 16px;
+	}
+	.sangpum-list .item-card-img{
+		margin-bottom: 10px;
+		border-radius: 12px;
+	}
+	.sangpum-list .item-info{
+		font-size: 13px;
+	}
+}
+
 /*	HC's_CSS	--	end	*/
 
 hr {
