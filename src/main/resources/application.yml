@@ -16,7 +16,7 @@ spring:
 #mysql
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://final.c3mrqflxzcg0.ap-northeast-2.rds.amazonaws.com:3306/sagobye?serverTimezone=Asia/Seoul
+    url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
   servlet:
