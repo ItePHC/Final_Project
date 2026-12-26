@@ -35,5 +35,5 @@ mybatis:
 #coolsms
 coolsms:
   api:
-    key: NCS95BFETLQ3QNUG
-    secret: 3M5CKRRS4JLB6WMHYLEIEJIQFP1YWLSB
+    key: ${COOLSMS_API_KEY}
+    secret: ${COOLSMS_API_SECRET}
