@@ -12,6 +12,9 @@
 <link
 	href="https://fonts.googleapis.com/css2?family=Dongle:wght@300&family=Gamja+Flower&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@200&display=swap"
 	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"
+	rel="stylesheet">
 <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.5.0/kakao.min.js"
   integrity="sha384-kYPsUbBPlktXsY6/oNHSUDZoTX6+YI51f63jCPEIPFP09ttByAdxd2mEjKuhdqn4" crossorigin="anonymous"></script>
@@ -21,22 +24,23 @@
 </head>
 <body>
 	<!-- Section-->
-	<section class="py-3">
-		<div class="container px-4 px-lg-5 mt-5">
+	<section class="py-3 sangpum-list">
+		<div class="container px-4 px-lg-5 mt-4">
+			<h1 class="list-title">중고거래 <span>${totalCount }</span></h1>
 			<!-- 출력방식 설정 -->
 			<div class="sort">
 				<div class="sort_insert">
 					<!-- <a href="/form">글쓰기</a> -->
 					<c:if test="${sessionScope.loginok!=null }">
 					 <a href="/form">
-						<button style="color: black" class="write">
+						<button class="write">
 						<img src="../../img/writePost.png" style="width: 20px;">글쓰기</button>
 					</a>
 					</c:if>
 				</div>			
 				<div class="sort_listType">
 					<!-- is Selected -->
-					<span class="sort_card" onclick="cardShow()" title="카드 형식으로 보기">
+					<span class="sort_card on" onclick="cardShow()" title="카드 형식으로 보기">
 						<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40px" height="40px" viewBox="0 0 92 92" enable-background="new 0 0 92 92" xml:space="preserve">
 						<path id="XMLID_79_" d="M34.9,40.7H7.6c-3.1,0-5.6-2.5-5.6-5.6V13.6C2,10.5,4.5,8,7.6,8h27.3c3.1,0,5.6,2.5,5.6,5.6v21.5C40.5,38.2,38,40.7,34.9,40.7z M10,32.7h22.5V16H10V32.7z M84.4,40.7H57.1c-3.1,0-5.6-2.5-5.6-5.6V13.6c0-3.1,2.5-5.6,5.6-5.6h27.3c3.1,0,5.6,2.5,5.6,5.6v21.5C90,38.2,87.5,40.7,84.4,40.7z M59.5,32.7H82V16H59.5V32.7z M34.9,84H7.6C4.5,84,2,81.5,2,78.4V56.9c0-3.1,2.5-5.6,5.6-5.6h27.3c3.1,0,5.6,2.5,5.6,5.6v21.5C40.5,81.5,38,84,34.9,84z M10,76h22.5V59.3H10V76z M84.4,84H57.1c-3.1,0-5.6-2.5-5.6-5.6V56.9c0-3.1,2.5-5.6,5.6-5.6h27.3c3.1,0,5.6,2.5,5.6,5.6v21.5C90,81.5,87.5,84,84.4,84z M59.5,76H82V59.3H59.5V76z"/>
 						</svg>
@@ -57,38 +61,40 @@
 				</div>
 			</div>
 			
-			<br>
-			
 			<!--지역 선택형 출력방식 / 기본값 : hide-->
-			<section id="addrType" class="form-control">
-				<div class="container">			
-					<div class="row">
+			<section id="addrType">
+				<div>
+					<div class="addr_options">
 						<!-- 데이터셋을 활용하여 div안에 데이터 삽입 -->
-						<div class="col-3 addr_option" data-j-addr="서울">서울특별시</div>
-						<div class="col-3 addr_option" data-j-addr="경기">경기도</div>
-						<div class="col-3 addr_option" data-j-addr="인천">인천광역시</div>
-						<div class="col-3 addr_option" data-j-addr="대구">대구광역시</div>
-						<div class="col-3 addr_option" data-j-addr="대전">대전광역시</div>
-						<div class="col-3 addr_option" data-j-addr="광주">광주광역시</div>
-						<div class="col-3 addr_option" data-j-addr="인천">인천광역시</div>
-						<div class="col-3 addr_option" data-j-addr="울산">울산광역시</div>
-						<div class="col-3 addr_option" data-j-addr="강원">강원도</div>
-						<div class="col-3 addr_option" data-j-addr="충남">충청남도</div>
-						<div class="col-3 addr_option" data-j-addr="충북">충청북도</div>
-						<div class="col-3 addr_option" data-j-addr="경남">경상남도</div>
-						<div class="col-3 addr_option" data-j-addr="경북">경상북도</div>
-						<div class="col-3 addr_option" data-j-addr="전남">전라남도</div>
-						<div class="col-3 addr_option" data-j-addr="전북">전라북도</div>
-						<div class="col-3 addr_option" data-j-addr="제주">제주도</div>
+						<div class="addr_option" data-j-addr="서울">서울특별시</div>
+						<div class="addr_option" data-j-addr="경기">경기도</div>
+						<div class="addr_option" data-j-addr="인천">인천광역시</div>
+						<div class="addr_option" data-j-addr="대구">대구광역시</div>
+						<div class="addr_option" data-j-addr="대전">대전광역시</div>
+						<div class="addr_option" data-j-addr="광주">광주광역시</div>
+						<div class="addr_option" data-j-addr="부산">부산광역시</div>
+						<div class="addr_option" data-j-addr="울산">울산광역시</div>
+						<div class="addr_option" data-j-addr="강원">강원도</div>
+						<div class="addr_option" data-j-addr="충남">충청남도</div>
+						<div class="addr_option" data-j-addr="충북">충청북도</div>
+						<div class="addr_option" data-j-addr="경남">경상남도</div>
+						<div class="addr_option" data-j-addr="경북">경상북도</div>
+						<div class="addr_option" data-j-addr="전남">전라남도</div>
+						<div class="addr_option" data-j-addr="전북">전라북도</div>
+						<div class="addr_option" data-j-addr="제주">제주도</div>
+						<div class="addr_option" data-j-addr="세종">세종특별자치시</div>
 					</div>
 					<ul class="addr-type">
                        	
 					</ul>
+					<div align="center">
+						<button type="button" id="addrMore" style="display: none;">더보기</button>
+					</div>
 				</div>
 			</section>	 
 			
 			<!-- 리스트형 출력방식 / 기본값 : hide-->
-			<section id="listType" class="form-control">	
+			<section id="listType">	
 				<ul class="list-type">
 					
 				</ul>
@@ -98,44 +104,35 @@
 			</section>	 
 			
 			<!-- 카드형 출력방식 -->
-			<div id="cardType" class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">     	 	
+			<div id="cardType" class="row gx-3 gx-lg-4 row-cols-2 row-cols-md-3 row-cols-xl-4">     	 	
 		     	<c:forEach var="dto" items="${list }">
 		     	<div class="col mb-5">
-		     		<div class="card h-100">
-		     			<div class="card-img">
+		     		<a class="item-card" href="/sangpum/detail?num=${dto.j_sangid }">
+		     			<div class="item-card-img">
 			                <c:if test="${dto.j_imageurl != 'no' }">
 			     				<c:forTokens var="pho" items="${dto.j_imageurl }" delims="," begin="0" end="0">
-			                		<img class="card-img-top" src="../img/${pho }" alt="..." />
+			                		<img src="../img/${pho }" alt="" />
 			                	</c:forTokens>
 			                </c:if> 
 			                <c:if test="${dto.j_imageurl == 'no' }">
-		                		<img class="card-img-top" src="../img/noimage.png" alt="..." />
+		                		<img src="../img/noimage.png" alt="" />
 			                </c:if>
 		                </div> 
-		                <div class="card-body p-4">
-			            	<div class="text-center">
-			            		<h5 class="fw-bolder">${dto.j_title}</h5>
-			            		<fmt:formatNumber value="${dto.j_price}" type="currency"/>
-							</div>
-						</div>
-						<div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-							<div class="text-center">	
-								<a class="btn btn-outline-dark mt-auto" href="/sangpum/detail?num=${dto.j_sangid }">상품보기</a>
-							</div>
-						</div>
-					</div>
+		                <h2 class="item-title">${dto.j_title}</h2>
+		                <p class="item-price"><fmt:formatNumber value="${dto.j_price}" pattern="#,###"/>원</p>
+		                <p class="item-addr">${dto.j_addr}</p>
+					</a>
 				</div>			
 		     	</c:forEach>
 	     	</div>
-  	     	<br><br><br>
   	     	<div class="UI_option container">
 	  	     	<c:if test="${totalPage>0 }">
-					<div style="width: 30rem; text-align: center;" class="pageList">
-						<ul class="pagination justify-content-center pageList"  id="pageList">
+					<div>
+						<ul class="pagination justify-content-center"  id="pageList">
 							<!-- 이전 -->
 							<c:if test="${startPage>1 }">
-								<li class="page-item"><a
-									href="list?currentPage=${startPage-1 }"></a></li>
+								<li class="page-item"><a class="page-link"
+									href="list?currentPage=${startPage-1 }">이전</a></li>
 							</c:if>
 							<c:forEach var="pp" begin="${startPage }" end="${endPage }">
 								<c:if test="${currentPage==pp }">
@@ -152,7 +149,7 @@
 							<!-- 다음 -->
 							<c:if test="${endPage<totalPage }">
 								<li class="page-item "><a class="page-link"
-									href="list.jsp?currentPage=${ endPage+1}>">다음</a></li>
+									href="list?currentPage=${endPage+1 }">다음</a></li>
 							</c:if>
 						</ul>
 					</div>
@@ -175,6 +172,56 @@
 	    container: '#chat-channel-button',
 	    channelPublicId: '_BpxgxjG',
 	  });
+</script>
+<script type="text/javascript">
+// 상품 제목이나 설명에 태그가 들어 있어도 글자 그대로 출력
+function escapeHtml(text) {
+    return $("<div>").text(text == null ? "" : text).html();
+}
+
+// 숫자를 통화 형식(3자리마다 쉼표)으로 형식화하는 함수
+function formatCurrency(price) {
+    return new Intl.NumberFormat('ko-KR').format(price) + "원";
+}
+
+function formatDate(dateString) {
+    const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    return new Date(dateString).toLocaleDateString('ko-KR', options);
+}
+
+// 상품 한 개를 화면에 그리는 함수 (리스트형, 지역별 목록에서 같이 사용)
+function makeItem(dto) {
+    let image = (dto.j_imageurl || "").split(",")[0]; // 첫 번째 이미지
+    if (image == "" || image == "no") {
+        image = "noimage.png";
+    }
+    image = encodeURIComponent(image).replace(/'/g, "%27");
+
+    let item = "<li>";
+    item += "<a href='/sangpum/detail?num=" + dto.j_sangid + "' class='item'>";
+    item += "<img class='item-img' src='../img/" + image + "' alt=''>";
+    item += "<div class='item-content'>";
+    item += "<h2 class='item-title'>" + escapeHtml(dto.j_title) + "</h2>";
+    item += "<p class='item-price'>" + formatCurrency(dto.j_price) + "</p>";
+    item += "<p class='item-text'>" + escapeHtml(dto.j_explanation) + "</p>";
+    item += "<div class='item-info'>";
+    item += "<span>" + escapeHtml(dto.j_addr) + "</span>";
+    item += "<span>" + formatDate(dto.j_postdate) + "</span>";
+    item += "<span>관심 " + dto.j_interest + "</span>";
+    item += "<span>조회 " + dto.j_readcount + "</span>";
+    item += "</div>";
+    item += "</div>";
+    item += "</a>";
+    item += "</li>";
+    return item;
+}
+
+// 선택한 보기 방식 표시
+$(document).ready(function() {
+    $('.sort_listType > span').on('click', function() {
+        $(this).addClass('on').siblings().removeClass('on');
+    });
+});
 </script>
 <script type="text/javascript">
 let currentPage = 0;
@@ -204,56 +251,9 @@ const observerList = new IntersectionObserver((entries) => {
          	  	console.log(data);
          	  	console.log(currentPage);
     			var content="";
-    			
-    			 $.each(data, function name(i, dto) {
-    				function formatCurrency(price) {
- 	            	    // 숫자를 통화 형식(3자리마다 쉼표)으로 형식화하는 함수
- 	            	    return new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' }).format(price);
- 	            	}
-    				var images = dto.j_imageurl.split(",");
-    		        var firstImageUrl = images.length > 0 ? images[0] : "noimage.png"; // 첫 번째 이미지사용
-
-					function formatDate(dateString) {
-    		        	const options = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
-    		        	const formattedDate = new Date(dateString).toLocaleDateString('ko-KR', options);
-    		        	return formattedDate;
-    		        }
-
-    		         
-    	              content += "<a href='/sangpum/detail?num=" + dto.j_sangid + "' class='list-data'>";
-    	              content += "<li class='form-control'>";
-    	              content += "<article>";
-    	              content += "<div class='item-list-div'>";
-    	             
-    	              
-    	              content += "<div class='item-list-img-area'>";
-    	              
-    	              content += "<img class='item-list-img' src='../img/" + firstImageUrl + "' alt='...'/>";
-    	              content += "</div>";
-    	              
-    	              content += "<div class='item-list-content'>";
-    	              content += "<h1 class='fw-bolder item-list-title'>" + dto.j_title + "</h1>";
-    	              
-    	              content += "<div class='info_between'>";
-    	              content += "<div><h6 class='item-list-price'>" + formatCurrency(dto.j_price) + "</h6></div>";
-    	              content += "<div>" + formatDate(dto.j_postdate)+ "</div>";
-    	              content += "</div>";
-    	              
-    	              content += "<div class='explanation-area'><b class='explanation'>" + dto.j_explanation + "</b></div><br><br><br><br>";
-    	              
-    	              content += "<div class='info_between'>";
-    	              content += "<div class='region-name'>" + dto.j_addr + "</div>";
-    	              content += "<div> 관심 : " + dto.j_interest + " , 조회 : " + dto.j_readcount + "</div>";
-    	              content += "</div>";
-    	              
-    	              content += "</div>";
-    	              
-    	              content += "</div>";
-    	              
-    	              content += "</article>";
-    	              content += "</li>";
-    	              content += "</a>";
-    	            });
+    			$.each(data, function(i, dto) {
+    				content += makeItem(dto);
+    			});
          	  	$('.list-type').append(content);
          	  	
          	  	if (data.length < perpage) {
@@ -261,6 +261,11 @@ const observerList = new IntersectionObserver((entries) => {
                     $('#loadingList').hide();
                     document.getElementById("pageList").style.display = "none";
                   }
+                else {
+                    // 화면이 길어서 로딩 이미지가 계속 보이면 다음 상품도 이어서 불러옴
+                    observerList.unobserve(targetList);
+                    observerList.observe(targetList);
+                }
          	  	
          	  	currentPage++;
          	  	
@@ -282,99 +287,64 @@ observerList.observe(targetList);
 </script>
 <script type="text/javascript">
 $(document).ready(function() {
-    // 이벤트 핸들러 추가
-    $('.addr_option').on('click', function() {
-    	console.log('Click event triggered');
-        // 클릭된 지역 값을 가져와서 selectedAddr에 할당
-        let selectedAddr = $(this).data('j-addr');
+    const addrPerpage = 8;   // 한 번에 가져올 상품 수
+    let selectedAddr = "";   // 선택한 지역
+    let addrPage = 0;        // 지역별 목록의 현재 페이지
 
-        // 서버에 선택된 지역 값을 업데이트하기 위해 POST 요청
+    // 선택한 지역의 상품을 8개씩 불러오는 함수
+    function loadAddrList() {
+        const requestAddr = selectedAddr;
+        $('#addrMore').prop('disabled', true);
+
         $.ajax({
             url: '/ajaxaddr',
             type: 'GET',
             data: {
-                option: "option",
-                search: "search",
-                startnum: 0, // 페이지 초기화
-                perpage: 8,
-                j_addr: selectedAddr // 선택된 지역 값 전달
+                startnum: addrPage * addrPerpage,
+                perpage: addrPerpage,
+                j_addr: requestAddr
             },
             success: function(data) {
-                console.log(data);
-                console.log(selectedAddr);
-                var addrContent = "";
-
-                function formatCurrency(price) {
-                    // 숫자를 통화 형식(3자리마다 쉼표)으로 형식화하는 함수
-                    return new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' }).format(price);
-                }
-				
-                function formatDate(dateString) {
-                    const options = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
-                    const formattedDate = new Date(dateString).toLocaleDateString('ko-KR', options);
-                    return formattedDate;
+                // 응답을 기다리는 동안 다른 지역을 눌렀으면 무시
+                if (requestAddr != selectedAddr) {
+                    return;
                 }
 
-                
-                // 처리 받은 데이터를 화면에 업데이트하는 함수 호출
-                $.each(data, function name(i, dto) {
-                    var images = dto.j_imageurl.split(",");
-                    var firstImageUrl = images.length > 0 ? images[0] : "noimage.png"; // 첫 번째 이미지 URL
+                if (addrPage == 0 && data.length == 0) {
+                    alert("등록된 게시글이 없습니다");
+                }
 
-                   
-                    addrContent += "<a href='/sangpum/detail?num=" + dto.j_sangid + "' class='list-data'>";
-                    addrContent += "<li class='form-control'>";
-                    addrContent += "<article>";
-                    addrContent += "<div class='item-list-div'>";
-
-                    addrContent += "<div class='item-list-img-area'>";
-                    addrContent += "<img class='item-list-img' src='../img/" + firstImageUrl + "' alt='...'/>";
-                    addrContent += "</div>";
-
-                    addrContent += "<div class='item-list-content'>";
-                    addrContent += "<h1 class='fw-bolder item-list-title'>" + dto.j_title + "</h1>";
-
-                    addrContent += "<div class='info_between'>";
-                    addrContent += "<div><h6 class='item-list-price'>" + formatCurrency(dto.j_price) + "</h6></div>";
-                    addrContent += "<div>" + formatDate(dto.j_postdate) + "</div>";
-                    addrContent += "</div>";
-
-                    addrContent += "<div class='explanation-area'><b class='explanation'>" + dto.j_explanation + "</b></div><br><br><br><br>";
-
-                    addrContent += "<div class='info_between'>";
-                    addrContent += "<div class='region-name'>" + dto.j_addr + "</div>";
-                    addrContent += "<div> 관심 : " + dto.j_interest + " , 조회 : " + dto.j_readcount + "</div>";
-                    addrContent += "</div>";
-
-                    addrContent += "</div>";
-
-                    addrContent += "</div>";
-
-                    addrContent += "</article>";
-                    addrContent += "</li>";
-                    addrContent += "</a>";
+                $.each(data, function(i, dto) {
+                    $('.addr-type').append(makeItem(dto));
                 });
-                // 리스트의 기존 내용 제거
-                document.getElementById("pageList").style.display = "none";
-                $('.addr-type').empty();
-                
-                if(data.length > 0){
-	              	// 업데이트된 내용 추가
-	                $('.addr-type').append(addrContent);
-                }
-                if(data.length==0){
-                	alert("등록된 게시글이 없습니다");
-                	$('.addr-type').empty();
-                	document.getElementById("pageList").style.display = "none";
-                }
-        		// 페이지 숫자를 초기화
-        	    currentPage = 0;
+
+                // 8개보다 적게 오면 마지막 페이지
+                $('#addrMore').toggle(data.length == addrPerpage);
+                addrPage++;
             },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
+            },
+            complete: function() {
+                if (requestAddr == selectedAddr) {
+                    $('#addrMore').prop('disabled', false);
+                }
             }
         });
+    }
+
+    // 지역을 누르면 처음부터 다시 조회
+    $('.addr_option').on('click', function() {
+        $('.addr_option').removeClass('on');
+        $(this).addClass('on');
+        selectedAddr = $(this).data('j-addr');
+        addrPage = 0;
+        $('.addr-type').empty();
+        $('#addrMore').hide();
+        loadAddrList();
     });
+
+    $('#addrMore').on('click', loadAddrList);
 });
 </script>
 </html>

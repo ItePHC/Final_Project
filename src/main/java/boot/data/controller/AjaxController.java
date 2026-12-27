@@ -47,19 +47,15 @@ public class AjaxController {
 		return mapperInter.getPagingList(map);
 	}
 	
-	// 메모장 삭제부분 참고
+	// 지역별 목록
 	@GetMapping("/ajaxaddr")
 	public List<SangpumDto> AjaxPaging(@RequestParam(defaultValue = "allAddr") String j_addr, int startnum, int perpage) {
-	Map<String, Object> map = new HashMap<>();
-	
-	int perPage = 8; // 한페이지당 보여질 글의 갯수
-	int totalCount = service.getMainCount();
-	int totalPage = totalCount / perPage + (totalCount % perPage == 0 ? 0 : 1); // 총 페이지수
-	
-	map.put("j_addr", j_addr);
-	map.put("startnum", startnum);	// 페이지 시작번호
-	map.put("perpage", perpage);	// 페이지당 출력할 게시글 수
-	map.put("totalPage", totalPage);
-	return mapperInter.AjaxPaging(map);
-}
+		Map<String, Object> map = new HashMap<>();
+		
+		map.put("j_addr", j_addr);		// 선택한 지역
+		map.put("startnum", startnum);	// 페이지 시작번호
+		map.put("perpage", perpage);	// 페이지당 출력할 게시글 수
+		
+		return mapperInter.AjaxPaging(map);
+	}
 }
