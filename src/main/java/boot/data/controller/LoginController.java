@@ -6,6 +6,7 @@ import java.util.Random;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -44,6 +45,16 @@ public class LoginController {
 	
 	@Autowired
 	SangpumService sangService;
+	
+	//문자 발송 설정은 코드에 적지 않고 환경변수에서 읽는다
+	@Value("${coolsms.api.key}")
+	private String smsApiKey;
+	
+	@Value("${coolsms.api.secret}")
+	private String smsApiSecret;
+	
+	@Value("${coolsms.from}")
+	private String smsFrom;
 	
 	//로그인폼으로
 	@GetMapping("/loginform")
@@ -238,11 +249,17 @@ public class LoginController {
 			int innum = service.randomnum();
 			
 			
+			//문자 설정이 없으면 발송하지 않는다
+			if(smsApiKey.isEmpty() || smsApiSecret.isEmpty() || smsFrom.isEmpty()) {
+				System.out.println("문자 발송 설정이 없어 인증번호를 보내지 않았습니다.");
+				return "fail";
+			}
+			
 			//coolsms 문자
-			DefaultMessageService messageService =  NurigoApp.INSTANCE.initialize("NCS95BFETLQ3QNUG", "3M5CKRRS4JLB6WMHYLEIEJIQFP1YWLSB", "https://api.coolsms.co.kr/");
+			DefaultMessageService messageService =  NurigoApp.INSTANCE.initialize(smsApiKey, smsApiSecret, "https://api.coolsms.co.kr/");
 					// Message 패키지가 중복될 경우 net.nurigo.sdk.message.model.Message로 치환하여 주세요
 					Message message = new Message();
-					message.setFrom("01036121425"); //01036121425
+					message.setFrom(smsFrom);
 					message.setTo(u_hp);
 					message.setText("[4B]인증번호"+innum+"입니다."); 
 					
